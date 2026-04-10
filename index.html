@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reusable Packing List</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="homeView" class="view active">
+      <header class="header">
+        <h1>My Trips</h1>
+        <p class="muted">Build once, reuse for every trip.</p>
+        <div class="row">
+          <button id="newTripBtn" class="btn btn-primary">+ New Trip</button>
+          <button id="masterBtn" class="btn">Master Template</button>
+        </div>
+      </header>
+      <section id="tripList" class="grid"></section>
+      <section id="emptyState" class="empty hidden">
+        <div>🧳 ✈️ 🌍</div>
+        <h3>No trips yet</h3>
+        <p>Create your first trip.</p>
+      </section>
+    </main>
+
+    <main id="packingView" class="view">
+      <header class="sticky">
+        <button id="backBtn" class="btn">← Trips</button>
+        <div>
+          <h2 id="tripTitle"></h2>
+          <p id="tripMeta" class="muted small"></p>
+        </div>
+        <button id="resetBtn" class="btn">Reset Trip</button>
+      </header>
+      <section class="progressWrap">
+        <div class="row spread">
+          <span id="progressText"></span>
+          <span id="progressPct"></span>
+        </div>
+        <div class="progress"><div id="progressFill"></div></div>
+      </section>
+      <section id="categoryList"></section>
+      <section class="panel">
+        <h3>Add Custom Item</h3>
+        <form id="addItemForm" class="row wrap">
+          <input id="itemName" placeholder="Item name" required />
+          <select id="itemCategory"></select>
+          <button class="btn btn-primary">Add</button>
+        </form>
+      </section>
+    </main>
+
+    <main id="templateView" class="view">
+      <header class="sticky">
+        <button id="templateBackBtn" class="btn">← Trips</button>
+        <div>
+          <h2>Master Template</h2>
+          <p class="muted small">Default list for every new trip</p>
+        </div>
+      </header>
+      <section id="templateCategoryList"></section>
+      <section class="panel">
+        <h3>Add Template Item</h3>
+        <form id="addTemplateForm" class="row wrap">
+          <input id="templateItemName" placeholder="Template item name" required />
+          <select id="templateItemCategory"></select>
+          <button class="btn btn-primary">Add</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <section id="setupModal" class="modal hidden">
+    <div id="modalBackdrop" class="backdrop"></div>
+    <div class="sheet">
+      <h2>New Trip Setup</h2>
+      <form id="newTripForm">
+        <label>Trip Name<input id="tripName" required /></label>
+        <label>Destination<input id="destination" required /></label>
+        <label>Type
+          <select id="tripType" required>
+            <option value="">Select</option>
+            <option>Beach</option>
+            <option>Mountain Hiking</option>
+            <option>City Exploration</option>
+            <option>Camping</option>
+            <option>Business</option>
+            <option>Winter Trek</option>
+            <option>Road Trip</option>
+            <option>Festival</option>
+          </select>
+        </label>
+        <label>Travel Date (optional)<input id="tripDate" type="date" /></label>
+        <div>
+          <h4>Smart Suggestions</h4>
+          <div id="suggestions" class="chips"></div>
+        </div>
+        <div class="row">
+          <button id="cancelModalBtn" type="button" class="btn">Cancel</button>
+          <button class="btn btn-primary" type="submit">Create Trip</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="celebration" class="celebration hidden">✅ All Packed!</div>
+  <script src="./app.js"></script>
+</body>
+</html>
